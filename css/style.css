@@ -1,0 +1,831 @@
+/* ------------------ Definir variáveis, tokens e ícones globais -------------------*/
+:root {
+  /* Definir tipografia */
+  --font-family: "Sulphur Point", sans-serif;
+
+  /* Definir pesos */
+  --font-light: 300;
+  --font-regular: 400;
+  --font-bold: 700;
+
+  /* Definir hierarquia tipográfica */
+  --font-h1: 64px;
+  --font-h2: 48px;
+  --font-h3: 32px;
+  --font-h4: 24px;
+  --font-p: 20px;
+  --font-caption: 14px;
+
+  /* Definir cores */
+  --color-branco: #ffffff;
+  --color-fundo: #f2f2f2;
+  --color-tema1: #7035f1;
+  --color-tema2: #5291f6;
+  --color-detalhe: #d8c5ff;
+  --color-cinza: #b3b3b3;
+  --color-tom-escuro: #0139a6;
+  --color-letras: #1e1e1e;
+  --color-gradient: linear-gradient(
+    180deg,
+    var(--color-tema1),
+    var(--color-tema2)
+  );
+
+  /* Definir espaçamentos / raios */
+  --radius: 10px;
+
+  /* Definir ícones embutidos em data-URI */
+  --icon-trash: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' fill='none' viewBox='0 0 17 17'><path d='M10.0956 7.56263V12.1766M7.46129 7.56263V12.1766M4.82694 4.92608V12.7039C4.82694 13.4422 4.82694 13.8111 4.9705 14.0931C5.09679 14.3411 5.29814 14.5432 5.54598 14.6696C5.82747 14.8131 6.19614 14.8131 6.93238 14.8131H10.6245C11.3608 14.8131 11.7289 14.8131 12.0104 14.6696C12.2583 14.5432 12.4603 14.3411 12.5866 14.0931C12.73 13.8114 12.73 13.4428 12.73 12.7059V4.92608M4.82694 4.92608H6.14411M4.82694 4.92608H3.50977M6.14411 4.92608H11.4128M6.14411 4.92608C6.14411 4.31184 6.14411 4.00487 6.24438 3.76261C6.37806 3.4396 6.63431 3.18281 6.95706 3.04902C7.19912 2.94867 7.50615 2.94867 8.11988 2.94867H9.43705C10.0508 2.94867 10.3576 2.94867 10.5997 3.04902C10.9224 3.18281 11.1788 3.4396 11.3125 3.76261C11.4127 4.00487 11.4128 4.31184 11.4128 4.92608M11.4128 4.92608H12.73M12.73 4.92608H14.0472' stroke='%23B3B3B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-add: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='27' height='27' fill='none' viewBox='0 0 27 27'><path d='M8.78121 13.1827H13.1718M13.1718 13.1827H17.5624M13.1718 13.1827V17.577M13.1718 13.1827V8.78848M4.39062 18.456V7.90984C4.39062 6.67934 4.39062 6.06362 4.6299 5.59363C4.84037 5.18022 5.17596 4.84434 5.58903 4.6337C6.05863 4.39423 6.67383 4.39423 7.90331 4.39423H18.4407C19.6702 4.39423 20.2846 4.39423 20.7542 4.6337C21.1673 4.84434 21.5034 5.18022 21.7139 5.59363C21.9532 6.06362 21.9532 6.67888 21.9532 7.90938V18.4556C21.9532 19.6861 21.9532 20.3014 21.7139 20.7714C21.5034 21.1848 21.1673 21.5213 20.7542 21.732C20.2851 21.9712 19.6715 21.9712 18.4444 21.9712H7.8997C6.67262 21.9712 6.05817 21.9712 5.58903 21.732C5.17596 21.5213 4.84037 21.1849 4.6299 20.7715C4.39062 20.3015 4.39062 19.6865 4.39062 18.456Z' stroke='%230139A6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-checkbox-unchecked: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='27' height='27' fill='none' viewBox='0 0 27 27'><path d='M4.73413 8.22201V18.7682C4.73413 19.9987 4.73413 20.6136 4.9734 21.0836C5.18387 21.497 5.51947 21.8335 5.93254 22.0442C6.40168 22.2834 7.01613 22.2834 8.2432 22.2834H18.7874C20.0145 22.2834 20.628 22.2834 21.0972 22.0442C21.5102 21.8335 21.847 21.497 22.0574 21.0836C22.2965 20.6141 22.2965 20 22.2965 18.7719V8.2184C22.2965 6.9903 22.2965 6.37533 22.0574 5.9058C21.847 5.49238 21.5102 5.15651 21.0972 4.94586C20.6276 4.70639 20.0137 4.70639 18.7842 4.70639H8.24681C7.01733 4.70639 6.40214 4.70639 5.93254 4.94586C5.51947 5.15651 5.18387 5.49238 4.9734 5.9058C4.73413 6.37579 4.73413 6.9915 4.73413 8.22201Z' stroke='%231E1E1E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-checkbox-checked: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='27' height='28' fill='none' viewBox='0 0 27 28'><path d='M9.12471 14.1273L12.4176 17.423L17.9059 10.8316M4.73413 19.4006V8.85442C4.73413 7.62392 4.73413 7.0082 4.9734 6.53821C5.18387 6.1248 5.51947 5.78892 5.93254 5.57828C6.40214 5.33881 7.01733 5.33881 8.24681 5.33881H18.7842C20.0137 5.33881 20.6276 5.33881 21.0972 5.57828C21.5102 5.78892 21.847 6.1248 22.0574 6.53821C22.2965 7.00774 22.2965 7.62271 22.2965 8.85081V19.4043C22.2965 20.6324 22.2965 21.2465 22.0574 21.716C21.847 22.1295 21.5102 22.4659 21.0972 22.6766C20.628 22.9158 20.0145 22.9158 18.7874 22.9158H8.2432C7.01613 22.9158 6.40168 22.9158 5.93254 22.6766C5.51947 22.4659 5.18387 22.1295 4.9734 21.716C4.73413 21.2461 4.73413 20.6311 4.73413 19.4006Z' stroke='%231E1E1E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-add-user: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='21' height='17' fill='none' viewBox='0 0 21 17'><path d='M13 16C13 13.7909 10.3137 12 7 12C3.68629 12 1 13.7909 1 16M17 13V10M17 10V7M17 10H14M17 10H20M7 9C4.79086 9 3 7.20914 3 5C3 2.79086 4.79086 1 7 1C9.20914 1 11 2.79086 11 5C11 7.20914 9.20914 9 7 9Z' stroke='%23F2F2F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-user: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='20' fill='none' viewBox='0 0 18 20'><path d='M17 19C17 16.2386 13.4183 14 9 14C4.58172 14 1 16.2386 1 19M9 11C6.23858 11 4 8.76142 4 6C4 3.23858 6.23858 1 9 1C11.7614 1 14 3.23858 14 6C14 8.76142 11.7614 11 9 11Z' stroke='%23F2F2F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-list: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='12' fill='none' viewBox='0 0 16 12'><path d='M5 11H15M5 6H15M5 1H15M1.00195 11V11.002L1 11.002V11H1.00195ZM1.00195 6V6.002L1 6.00195V6H1.00195ZM1.00195 1V1.002L1 1.00195V1H1.00195Z' stroke='%23F2F2F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-config: url("data:image/svg+xml;utf8,<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M20.3499 8.92293L19.9837 8.7192C19.9269 8.68756 19.8989 8.67169 19.8714 8.65524C19.5983 8.49165 19.3682 8.26564 19.2002 7.99523C19.1833 7.96802 19.1674 7.93949 19.1348 7.8831C19.1023 7.82677 19.0858 7.79823 19.0706 7.76998C18.92 7.48866 18.8385 7.17515 18.8336 6.85606C18.8331 6.82398 18.8332 6.79121 18.8343 6.72604L18.8415 6.30078C18.8529 5.62025 18.8587 5.27894 18.763 4.97262C18.6781 4.70053 18.536 4.44993 18.3462 4.23725C18.1317 3.99685 17.8347 3.82534 17.2402 3.48276L16.7464 3.1982C16.1536 2.85658 15.8571 2.68571 15.5423 2.62057C15.2639 2.56294 14.9765 2.56561 14.6991 2.62789C14.3859 2.69819 14.0931 2.87351 13.5079 3.22396L13.5045 3.22555L13.1507 3.43741C13.0948 3.47091 13.0665 3.48779 13.0384 3.50338C12.7601 3.6581 12.4495 3.74365 12.1312 3.75387C12.0992 3.7549 12.0665 3.7549 12.0013 3.7549C11.9365 3.7549 11.9024 3.7549 11.8704 3.75387C11.5515 3.74361 11.2402 3.65759 10.9615 3.50224C10.9334 3.48658 10.9056 3.46956 10.8496 3.4359L10.4935 3.22213C9.90422 2.86836 9.60915 2.69121 9.29427 2.62057C9.0157 2.55807 8.72737 2.55634 8.44791 2.61471C8.13236 2.68062 7.83577 2.85276 7.24258 3.19703L7.23994 3.1982L6.75228 3.48124L6.74688 3.48454C6.15904 3.82572 5.86441 3.99672 5.6517 4.23614C5.46294 4.4486 5.32185 4.69881 5.2374 4.97018C5.14194 5.27691 5.14703 5.61896 5.15853 6.3027L5.16568 6.72736C5.16676 6.79166 5.16864 6.82362 5.16817 6.85525C5.16343 7.17499 5.08086 7.48914 4.92974 7.77096C4.9148 7.79883 4.8987 7.8267 4.86654 7.88237C4.83436 7.93809 4.81877 7.96579 4.80209 7.99268C4.63336 8.26452 4.40214 8.49186 4.12733 8.65572C4.10015 8.67193 4.0715 8.68752 4.01521 8.71871L3.65365 8.91908C3.05208 9.25245 2.75137 9.41928 2.53256 9.65669C2.33898 9.86672 2.19275 10.1158 2.10349 10.3872C2.00259 10.6939 2.00267 11.0378 2.00424 11.7255L2.00551 12.2877C2.00706 12.9708 2.00919 13.3122 2.11032 13.6168C2.19979 13.8863 2.34495 14.134 2.53744 14.3427C2.75502 14.5787 3.05274 14.7445 3.64974 15.0766L4.00808 15.276C4.06907 15.3099 4.09976 15.3266 4.12917 15.3444C4.40148 15.5083 4.63089 15.735 4.79818 16.0053C4.81625 16.0345 4.8336 16.0648 4.8683 16.1255C4.90256 16.1853 4.92009 16.2152 4.93594 16.2452C5.08261 16.5229 5.16114 16.8315 5.16649 17.1455C5.16707 17.1794 5.16658 17.2137 5.16541 17.2827L5.15853 17.6902C5.14695 18.3763 5.1419 18.7197 5.23792 19.0273C5.32287 19.2994 5.46484 19.55 5.65463 19.7627C5.86915 20.0031 6.16655 20.1745 6.76107 20.5171L7.25478 20.8015C7.84763 21.1432 8.14395 21.3138 8.45869 21.379C8.73714 21.4366 9.02464 21.4344 9.30209 21.3721C9.61567 21.3017 9.90948 21.1258 10.4964 20.7743L10.8502 20.5625C10.9062 20.5289 10.9346 20.5121 10.9626 20.4965C11.2409 20.3418 11.5512 20.2558 11.8695 20.2456C11.9015 20.2446 11.9342 20.2446 11.9994 20.2446C12.0648 20.2446 12.0974 20.2446 12.1295 20.2456C12.4484 20.2559 12.7607 20.3422 13.0394 20.4975C13.0639 20.5112 13.0885 20.526 13.1316 20.5519L13.5078 20.7777C14.0971 21.1315 14.3916 21.3081 14.7065 21.3788C14.985 21.4413 15.2736 21.4438 15.5531 21.3855C15.8685 21.3196 16.1657 21.1471 16.7586 20.803L17.2536 20.5157C17.8418 20.1743 18.1367 20.0031 18.3495 19.7636C18.5383 19.5512 18.6796 19.3011 18.764 19.0297C18.8588 18.7252 18.8531 18.3858 18.8417 17.7119L18.8343 17.2724C18.8332 17.2081 18.8331 17.1761 18.8336 17.1445C18.8383 16.8247 18.9195 16.5104 19.0706 16.2286C19.0856 16.2007 19.1018 16.1726 19.1338 16.1171C19.166 16.0615 19.1827 16.0337 19.1994 16.0068C19.3681 15.7349 19.5995 15.5074 19.8744 15.3435C19.9012 15.3275 19.9289 15.3122 19.9838 15.2818L19.9857 15.2809L20.3472 15.0805C20.9488 14.7472 21.2501 14.5801 21.4689 14.3427C21.6625 14.1327 21.8085 13.8839 21.8978 13.6126C21.9981 13.3077 21.9973 12.9658 21.9958 12.2861L21.9945 11.7119C21.9929 11.0287 21.9921 10.6874 21.891 10.3828C21.8015 10.1133 21.6555 9.86561 21.463 9.65685C21.2457 9.42111 20.9475 9.25526 20.3517 8.92378L20.3499 8.92293Z' stroke='%23F2F2F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M8.00033 12C8.00033 14.2091 9.79119 16 12.0003 16C14.2095 16 16.0003 14.2091 16.0003 12C16.0003 9.79082 14.2095 7.99996 12.0003 7.99996C9.79119 7.99996 8.00033 9.79082 8.00033 12Z' stroke='%23F2F2F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-more: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' viewBox='0 0 10 6'><path d='M9 1L5 5L1 1' stroke='%230139A6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --icon-divider: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='274' height='1' viewBox='0 0 274 1' fill='none'><line y1='0.5' x2='274' y2='0.5' stroke='%23D8C5FF'/></svg>");
+  --icon-remove: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' viewBox='0 0 22 22'><path d='M7.21608 11.3285H14.241M3.70361 15.5472V7.11022C3.70361 6.12582 3.70361 5.63325 3.89503 5.25726C4.06341 4.92652 4.33188 4.65782 4.66234 4.48931C5.03802 4.29773 5.53017 4.29773 6.51376 4.29773H14.9437C15.9273 4.29773 16.4188 4.29773 16.7945 4.48931C17.1249 4.65782 17.3939 4.92652 17.5622 5.25726C17.7537 5.63325 17.7537 6.12545 17.7537 7.10986V15.5468C17.7537 16.5312 17.7537 17.0234 17.5622 17.3994C17.3939 17.7302 17.1249 17.9994 16.7945 18.1679C16.4192 18.3593 15.9283 18.3593 14.9466 18.3593H6.51087C5.52921 18.3593 5.03765 18.3593 4.66234 18.1679C4.33188 17.9994 4.06341 17.7303 3.89503 17.3995C3.70361 17.0235 3.70361 16.5316 3.70361 15.5472Z' stroke='%23B3B3B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+/* ------------------ Resetar estilos base -------------------*/
+body {
+  background: var(--color-gradient);
+  min-height: 100vh;
+  width: calc(100% - 60px);
+  margin: 0;
+  font-family: var(--font-family);
+}
+ul {
+  padding: 0;
+  margin: 0;
+} /* Remover bullets e recuos */
+li {
+  list-style: none;
+}
+span {
+  color: var(--color-tom-escuro);
+  padding-bottom: 5px;
+}
+a {
+  text-decoration: none;
+  color: var(--color-detalhe);
+}
+a:hover {
+  text-decoration: none;
+  color: var(--color-tom-escuro);
+}
+
+small {
+  text-align: center;
+  color: var(--color-letras);
+  font-size: 14px;
+  margin: 12px 0 14px;
+}
+
+/* ------------------ Definir tipografia utilitária -------------------*/
+.sulphur-point-light {
+  font-family: "Sulphur Point", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+.sulphur-point-regular {
+  font-family: "Sulphur Point", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.sulphur-point-bold {
+  font-family: "Sulphur Point", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ------------------ Definir hierarquia de textos -------------------*/
+h1 {
+  font-size: var(--font-h1);
+  font-weight: var(--font-regular);
+  color: var(--color-fundo);
+  margin: 0;
+}
+h2 {
+  font-size: var(--font-h2);
+  font-weight: var(--font-regular);
+}
+h3 {
+  font-size: var(--font-h3);
+  font-weight: var(--font-bold);
+  color: var(--color-fundo);
+  margin: 0;
+}
+h4 {
+  font-size: var(--font-h4);
+  font-weight: var(--font-regular);
+  color: var(--color-fundo);
+  margin: 0;
+}
+p {
+  font-size: var(--font-p);
+}
+.caption {
+  font-size: var(--font-caption);
+}
+.especial {
+  color: var(--color-tom-escuro);
+}
+
+/* ------------------ Estilizar header e home -------------------*/
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.content-home {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding-top: 50px;
+  height: 60vh;
+}
+.content-home-text {
+  width: 438px;
+}
+
+.logo {
+  display: flex;
+  margin: 50px;
+  width: 50%;
+}
+.logo img {
+  height: 60px;
+  width: 60px;
+  margin: 0 17px 0 0;
+}
+.page-title {
+  color: var(--color-fundo);
+  display: flex;
+  padding-right: 200px;
+  align-items: center;
+}
+
+/* ------------------ Estilizar menu lateral (desktop padrão) -------------------*/
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 60px;
+  background-color: var(--color-tom-escuro);
+  display: flex;
+  align-items: center;
+}
+.menu-lateral ul {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+.menu-lateral li {
+  width: 20px;
+  height: 20px;
+}
+.menu-lateral li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  text-decoration: none;
+}
+/* Mapear ícones do menu */
+.menu-lateral li.icon-list a {
+  background-image: var(--icon-list);
+}
+.menu-lateral li.icon-user a {
+  background-image: var(--icon-user);
+}
+.menu-lateral li.icon-add-user a {
+  background-image: var(--icon-add-user);
+}
+.menu-lateral li.icon-config a {
+  background-image: var(--icon-config);
+}
+
+/* ------------------ Estilizar componentes gerais -------------------*/
+.item {
+  padding-top: 10px;
+  display: flex;
+  align-items: flex-start; 
+  justify-content: space-between; /* texto/checkbox à esquerda, botão à direita */
+}
+
+.item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1; /* ocupa o espaço da linha */
+}
+
+/* Inserir divisor decorativo (linha em SVG) */
+.divisor {
+  width: 302px;
+  height: 1px;
+  margin: 10px 0;
+  background: var(--icon-divider) no-repeat center;
+  background-size: cover;
+}
+
+/* ------------------ Estilizar formulários -------------------*/
+form {
+  color: var(--color-letras);
+  background-color: var(--color-branco);
+  border-radius: var(--radius);
+  padding: 20px;
+  width: 303px;
+}
+form h4 {
+  color: var(--color-letras);
+  padding-bottom: 22px;
+}
+form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-letras);
+  font-weight: var(--font-regular);
+
+}
+form input,
+form select,
+form textarea {
+  width: 272px;
+  height: 15px;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border: 1px solid var(--color-cinza);
+  border-radius: var(--radius);
+  background-color: var(--color-fundo);
+  color: var(--color-letras);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+form input[type="checkbox"] {
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 2px 8px 0 5px;
+}
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0px 0px 10px;
+}
+form input::placeholder,
+form textarea::placeholder {
+  color: var(--color-cinza);
+  opacity: 1;
+  font-size: var(--font-caption);
+}
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: var(--color-tom-escuro);
+  box-shadow: 0 0 4px var(--color-tema1);
+  background-color: var(--color-branco);
+}
+
+/* ------------------ Estilizar artigos/cards -------------------*/
+article {
+  background-color: var(--color-branco);
+  border-radius: var(--radius);
+  padding: 20px 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+  position: relative;
+  box-sizing: border-box;
+}
+article > div {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 10px;
+}
+article p,
+article span {
+  margin: 0;
+  display: block;
+}
+article button {
+  height: 25px;
+  width: 63px;
+  font-size: 14px;
+  padding: 0;
+  margin: 0;
+}
+
+/* Posicionar lixeira no canto superior direito */
+.button-trash {
+  width: 16px;
+  height: 16px;
+  background: var(--icon-trash) no-repeat center;
+  background-size: contain;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* ------------------ Estilizar página de listas (layout dos cards) -------------------*/
+.content-listas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 16px;
+}
+.listas {
+  display: flex;
+  width: 80%;
+  gap: 20px;
+}
+/* Estilizar cartão de lista */
+.lista {
+  background: var(--color-branco);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-inline: auto;
+  width: 300px;
+}
+.lista h4 {
+  color: var(--color-letras);
+  text-align: center;
+  margin: 12px 0px;
+}
+/* Estilizar linha de item */
+.lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0px;
+  border-bottom: 1px solid var(--color-detalhe);
+}
+.lista span {
+  color: var(--color-letras);
+}
+/* Dimensionar checkbox */
+.lista input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+/* Posicionar botão “–” à direita */
+.lista .remover, .item .remover{
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: var(--icon-remove) no-repeat center;
+  background-size: 60%;
+  background-color: transparent;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.1s;
+  flex-shrink: 0; /* não encolhe */
+}
+
+.remover:hover {
+  filter: brightness(0.8);
+}
+
+.remover:active {
+  transform: scale(0.9);
+}
+
+/* Centralizar botão “+” no rodapé do cartão */
+.lista .adicionar-item {
+  display: block;
+  margin: 16px auto 4px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: var(--icon-add) no-repeat center;
+  background-size: 20px;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.lista .adicionar-item:hover {
+  filter: brightness(0.95);
+}
+
+/* Evitar fixar 10% de largura em botões internos */
+.lista button {
+  width: auto;
+}
+
+/* ------------------ Estilizar lista de usuários (grid) -------------------*/
+.content-users {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  padding: 50px;
+  justify-items: center;
+  margin: 0 35px;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ------------------ centralizar e suavizar o texto auxiliar do formulário -------------------*/
+.formulario small {
+  display: block; /* vira bloco pra poder centralizar */
+  text-align: center;
+  margin: 0 0 5px;
+  color: var(--color-letras);
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ------------------ deixar o botão largo, centralizado e com visual do mock -------------------*/
+.formulario form button {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0; /* tira margens estranhas */
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-tom-escuro);
+  color: var(--color-fundo);
+  font-size: 18px;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.02s;
+}
+.formulario form button:hover {
+  filter: brightness(1.05);
+}
+.formulario form button:active {
+  transform: scale(0.99);
+}
+
+/* ------------------ Estilizar página de conta -------------------*/
+.content-conta {
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+}
+.conta {
+  background-color: var(--color-branco);
+  width: 850px;
+  height: 400px;
+  border-radius: var(--radius);
+  position: relative;
+  padding: 15px;
+}
+.forms-conta {
+  background-color: var(--color-branco);
+  display: flex;
+  justify-content: space-around;
+}
+.forms-conta h4 {
+  color: var(--color-letras);
+  padding: 10px;
+}
+.acoes-conta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ------------------ Estilizar controles (botões, select, checkbox custom) -------------------*/
+button {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: none;
+  background-color: var(--color-tom-escuro);
+  color: var(--color-fundo);
+  font-size: var(--font-caption);
+  font-weight: var(--font-regular);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 5px;
+}
+button:hover {
+  background-color: var(--color-tema1);
+}
+
+.checkbox {
+  width: 27px;
+  height: 27px;
+  background: var(--icon-checkbox-unchecked) no-repeat center;
+}
+.checkbox.checked {
+  background: var(--icon-checkbox-checked) no-repeat center;
+}
+
+.select-container {
+  display: inline-block;
+  position: relative;
+}
+.select-container select {
+  appearance: none;
+  -moz-appearance: none;
+  padding: 10px 40px 10px 20px;
+  font-size: var(--font-p);
+  font-family: var(--font-family);
+  border-radius: 40px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+.select-container::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: var(--icon-more) no-repeat center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+/* ------------------ Definir contextos pontuais -------------------*/
+.content-select {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0px 130px;
+}
+
+/* ------------------ Definir menu responsivo (variações) -------------------*/
+
+/* Desktop (>= 769px) – reforçar regras e z-index */
+@media (min-width: 769px) {
+  .menu-lateral {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 60px;
+    background-color: var(--color-tom-escuro);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+  }
+  .menu-lateral ul {
+    list-style: none;
+    margin: 0;
+    padding: 20px 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+  .menu-lateral li {
+    width: 20px;
+    height: 20px;
+  }
+  .menu-lateral li a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    text-decoration: none;
+  }
+}
+
+/* Mobile (<= 768px) – transformar em barra inferior */
+@media (max-width: 768px) {
+  body {
+    width: 100%;
+  }
+  .menu-lateral {
+    position: fixed;
+    inset: auto 0 0 0; /* fixar no bottom */
+    height: 64px;
+    width: 100%;
+    background-color: var(--color-tom-escuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: max(
+      env(safe-area-inset-bottom),
+      8px
+    ); /* considerar notch iOS */
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+  }
+  .menu-lateral ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 16px;
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    justify-items: center;
+  }
+  .menu-lateral li {
+    width: auto;
+    height: auto;
+  }
+  .menu-lateral li a {
+    width: 44px;
+    height: 44px;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px 22px;
+    border-radius: 999px;
+    transition: background-color 0.2s, transform 0.1s, filter 0.2s;
+  }
+  .menu-lateral li a:hover {
+    filter: brightness(1.1);
+  }
+  .menu-lateral li a:active {
+    transform: scale(0.95);
+  }
+  .menu-lateral li a.active {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+  .listas {
+    flex-direction: column;
+  }
+}
+
+/* ------------------ Aplicar pacote mobile (layout geral) -------------------*/
+@media (max-width: 768px) {
+  /* Garantir altura total e evitar scroll lateral */
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Evitar conteúdo atrás da bottom-nav (64px) + safe-area */
+  main,
+  .content-home,
+  .content-users,
+  .content-conta,
+  .btn {
+    padding-bottom: calc(64px + max(env(safe-area-inset-bottom), 8px));
+  }
+
+  /* Empilhar header / hero */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .logo {
+    margin: 16px;
+    width: auto;
+  }
+  .logo img {
+    width: 48px;
+    height: 48px;
+  }
+  .page-title {
+    padding: 0 16px;
+    margin-top: 4px;
+  }
+
+  /* Reduzir tamanhos de títulos */
+  h1 {
+    font-size: 34px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  h3 {
+    font-size: 20px;
+  }
+
+  /* Empilhar home */
+  .content-home {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  /* Usar 1 coluna para cards de usuários */
+  .content-users {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px 12px 24px;
+  }
+  article {
+    width: 100%;
+    max-width: 95%;
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+  article > div {
+    margin: 8px 6px;
+    gap: 8px;
+  }
+  article p,
+  article span {
+    line-height: 1.2;
+  }
+
+  /* Dimensionar botões dos cards para toque */
+  article button {
+    width: auto;
+    min-width: 72px;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: 999px;
+  }
+
+  /* Centralizar e ampliar botão “novo usuário” */
+  .btn {
+    padding: 12px;
+    justify-content: center;
+  }
+  .btn button {
+    width: 100%;
+    max-width: 360px;
+    height: 44px;
+    font-size: 18px;
+    border-radius: 999px;
+    margin-bottom: 100px;
+  }
+
+  /* Tornar formulários responsivos */
+  form {
+    width: 90%;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  form input,
+  form select,
+  form textarea {
+    width: 90%;
+    font-size: 16px;
+  }
+  .divisor {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Ajustar seção conta */
+  .content-conta {
+    padding: 12px 12px 80px;
+  }
+  .conta {
+    width: 100%;
+    height: auto;
+    padding: 12px;
+  }
+  .forms-conta {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Manter bottom-nav acima de tudo */
+  .menu-lateral {
+    z-index: 9999;
+  }
+}
+
+/* ------------------ Ajustar micro-breakpoint para telas muito estreitas -------------------*/
+@media (max-width: 380px) {
+  h1 {
+    font-size: 30px;
+  }
+  article > div {
+    flex-wrap: wrap;
+  }
+  article button {
+    margin-top: 6px;
+  }
+}
